@@ -1,0 +1,86 @@
+<div class="main-container">
+  
+  <mat-card class="form-card">
+    
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>medication</mat-icon>
+        {{ edicion ? 'Editar Medicamento' : 'Registrar Medicamento' }}
+      </mat-card-title>
+    </mat-card-header>
+
+<form [formGroup]="form" (ngSubmit)="aceptar()">
+      <mat-card-content>
+        
+        @if (edicion) {
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Código</mat-label>
+            <input matInput formControlName="id" readonly />
+          </mat-form-field>
+        }
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Asignar a Cita Médica</mat-label>
+          <mat-select formControlName="idCita" required>
+            @for (c of listaCitas; track c.idCita) {
+              <mat-option [value]="c.idCita">
+                Cita #{{c.idCita}} ({{c.fecha | date:'dd/MM'}}) - {{c.tipo}}
+              </mat-option>
+            }
+          </mat-select>
+          @if (form.get('idCita')?.hasError('required')) {
+            <mat-error>Debe seleccionar una cita obligatoriamente</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Nombre del Medicamento</mat-label>
+          <input matInput formControlName="nomb" placeholder="Ej: Paracetamol" required />
+          <mat-icon matSuffix>healing</mat-icon>
+          
+          @if (form.get('nomb')?.hasError('required')) {
+            <mat-error>El nombre es obligatorio.</mat-error>
+          }
+        </mat-form-field>
+
+        <div class="row">
+          <mat-form-field appearance="outline" class="col">
+            <mat-label>Dosis</mat-label>
+            <input matInput formControlName="dosi" placeholder="Ej: 500mg" required />
+            @if (form.get('dosi')?.hasError('required')) {
+              <mat-error>Obligatorio</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="col">
+            <mat-label>Frecuencia</mat-label>
+            <input matInput formControlName="frec" placeholder="Ej: Cada 8 horas" required />
+            @if (form.get('frec')?.hasError('required')) {
+              <mat-error>Obligatorio</mat-error>
+            }
+          </mat-form-field>
+        </div>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Duración del Tratamiento</mat-label>
+          <input matInput formControlName="dura" placeholder="Ej: 5 días" required />
+          <mat-icon matSuffix>schedule</mat-icon>
+          @if (form.get('dura')?.hasError('required')) {
+            <mat-error>La duración es obligatoria.</mat-error>
+          }
+        </mat-form-field>
+
+      </mat-card-content>
+
+      <mat-card-actions align="end">
+        <button mat-stroked-button type="button" [routerLink]="['/Medicamentos']">
+          Cancelar
+        </button>
+        <button mat-raised-button color="primary" type="submit" [disabled]="form.invalid">
+          {{ edicion ? 'Actualizar' : 'Guardar' }}
+        </button>
+      </mat-card-actions>
+
+    </form>
+  </mat-card>
+</div>

@@ -1,0 +1,73 @@
+<div class="main-container">
+  
+  <!-- ENCABEZADO -->
+  <div class="header-container">
+    <h1>Lista de Usuarios</h1>
+    
+    <!-- Botón para crear nuevo usuario -->
+    <button mat-raised-button class="btn-add" [routerLink]="['/Usuarios/news']">
+      <mat-icon>person_add</mat-icon>
+      Nuevo Usuario
+    </button>
+  </div>
+
+  <!-- TABLA -->
+  <div class="table-container mat-elevation-z8">
+    <table mat-table [dataSource]="dataSource">
+
+      <!-- ID -->
+      <ng-container matColumnDef="idUsuario">
+        <th mat-header-cell *matHeaderCellDef> ID </th>
+        <td mat-cell *matCellDef="let element" class="bold-text"> {{element.idUsuario}} </td>
+      </ng-container>
+
+      <!-- Nombre -->
+      <ng-container matColumnDef="nombre">
+        <th mat-header-cell *matHeaderCellDef> Nombre Completo </th>
+        <td mat-cell *matCellDef="let element"> {{element.nombre}} </td>
+      </ng-container>
+
+      <!-- DNI -->
+      <ng-container matColumnDef="dni">
+        <th mat-header-cell *matHeaderCellDef> DNI </th>
+        <td mat-cell *matCellDef="let element"> 
+          <span class="dni-badge">{{element.dni}}</span>
+        </td>
+      </ng-container>
+
+      <!-- EDITAR -->
+      <ng-container matColumnDef="editar">
+        <th mat-header-cell *matHeaderCellDef class="center-header"> Editar </th>
+        <td mat-cell *matCellDef="let element" class="center-cell">
+          <button mat-icon-button color="primary" 
+                  [routerLink]="['/Usuarios', 'edits', element.idUsuario]"
+                  matTooltip="Editar usuario">
+            <mat-icon>edit</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <!-- ELIMINAR -->
+      <ng-container matColumnDef="eliminar">
+        <th mat-header-cell *matHeaderCellDef class="center-header"> Eliminar </th>
+        <td mat-cell *matCellDef="let element" class="center-cell">
+          <button mat-icon-button color="warn" 
+                  (click)="eliminar(element.idUsuario)"
+                  matTooltip="Eliminar usuario">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="hover-row"></tr>
+    </table>
+
+    <!-- Mensaje si no hay datos -->
+    @if (dataSource.data.length === 0) {
+      <div class="no-data-message">
+        No hay usuarios registrados.
+      </div>
+    }
+  </div>
+</div>

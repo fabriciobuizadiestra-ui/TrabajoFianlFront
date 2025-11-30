@@ -1,0 +1,58 @@
+.main-container {
+  display: flex;
+  justify-content: center;
+  padding-top: 40px; 
+  padding-bottom: 40px;
+}
+
+.form-card {
+  width: 100%;
+  max-width: 550px; 
+  padding: 20px;
+  border-radius: 12px; 
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); 
+}
+
+mat-card-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.5rem;
+  color: rgb(19, 182, 207);
+  margin-bottom: 20px !important;
+}
+
+mat-card-title mat-icon {
+  font-size: 28px;
+  height: 28px;
+  width: 28px;
+}
+
+.full-width {
+  width: 100%;
+  margin-bottom: 10px; 
+}
+
+.row {
+  display: flex;
+  gap: 15px; 
+  width: 100%;
+}
+
+.col {
+  flex: 1; 
+}
+
+mat-card-actions {
+  padding-top: 10px;
+  padding-right: 16px;
+  padding-bottom: 16px;
+  gap: 10px;
+}
+
+@media (max-width: 600px) {
+  .row {
+    flex-direction: column; 
+    gap: 0;
+  }
+}

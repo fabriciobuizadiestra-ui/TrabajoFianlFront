@@ -1,0 +1,129 @@
+<div class="main-container">
+  <mat-card class="form-card">
+    
+    <!-- CABECERA -->
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>warning_amber</mat-icon>
+        {{ edicion ? 'Editar Evento' : 'Reportar Evento Peligroso' }}
+      </mat-card-title>
+    </mat-card-header>
+
+    <form [formGroup]="form" (ngSubmit)="aceptar()">
+      <mat-card-content>
+
+        <!-- ID (Solo visible en edición) -->
+        @if (edicion) {
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>ID Evento</mat-label>
+            <input matInput formControlName="id" readonly />
+          </mat-form-field>
+        }
+
+        <!-- TIPO DE EVENTO (tip) -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Tipo de Evento</mat-label>
+          <input matInput formControlName="tip" placeholder="Ej: Robo, Incendio, Accidente" required />
+          <mat-icon matSuffix>category</mat-icon>
+          @if (form.get('tip')?.hasError('required')) {
+            <mat-error>El tipo es obligatorio</mat-error>
+          }
+        </mat-form-field>
+
+        <!-- DESCRIPCIÓN (descri) -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Descripción</mat-label>
+          <textarea matInput formControlName="descri" rows="2" placeholder="Detalles del suceso..." required></textarea>
+          @if (form.get('descri')?.hasError('required')) {
+            <mat-error>La descripción es obligatoria</mat-error>
+          }
+        </mat-form-field>
+
+        <!-- FILA 1: UBICACIÓN y FECHA -->
+        <div class="field-row">
+          <!-- UBICACIÓN (ubi) -->
+          <mat-form-field appearance="outline" class="flex-field">
+            <mat-label>Ubicación</mat-label>
+            <input matInput formControlName="ubi" placeholder="Ej: Av. Arequipa 500" required />
+            <mat-icon matSuffix>place</mat-icon>
+            @if (form.get('ubi')?.hasError('required')) {
+              <mat-error>Obligatorio</mat-error>
+            }
+          </mat-form-field>
+
+          <!-- FECHA (fech) -->
+          <!-- Nota: Asumiendo que 'fech' es un objeto Date o string compatible -->
+          <mat-form-field appearance="outline" class="flex-field">
+            <mat-label>Fecha del Suceso</mat-label>
+            <input matInput [matDatepicker]="picker" formControlName="fech" required>
+            <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+            @if (form.get('fech')?.hasError('required')) {
+              <mat-error>Obligatorio</mat-error>
+            }
+          </mat-form-field>
+        </div>
+
+        <!-- FILA 2: LATITUD y LONGITUD -->
+        <div class="field-row">
+          <mat-form-field appearance="outline" class="flex-field">
+            <mat-label>Latitud</mat-label>
+            <input matInput formControlName="lat" placeholder="Ej: -12.04" required />
+            @if (form.get('lat')?.hasError('required')) {
+              <mat-error>Obligatorio</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="flex-field">
+            <mat-label>Longitud</mat-label>
+            <input matInput formControlName="long" placeholder="Ej: -77.04" required />
+            @if (form.get('long')?.hasError('required')) {
+              <mat-error>Obligatorio</mat-error>
+            }
+          </mat-form-field>
+        </div>
+
+        <!-- FILA 3: SEVERIDAD y ESTADO -->
+        <div class="field-row">
+          <!-- SEVERIDAD (sever) -->
+          <mat-form-field appearance="outline" class="flex-field">
+            <mat-label>Nivel de Riesgo</mat-label>
+            <mat-select formControlName="sever" required>
+              <mat-option value="Bajo">Bajo</mat-option>
+              <mat-option value="Medio">Medio</mat-option>
+              <mat-option value="Alto">Alto</mat-option>
+            </mat-select>
+            @if (form.get('sever')?.hasError('required')) {
+              <mat-error>Obligatorio</mat-error>
+            }
+          </mat-form-field>
+
+          <!-- ESTADO (esta) -->
+          <mat-form-field appearance="outline" class="flex-field">
+            <mat-label>Estado del Reporte</mat-label>
+            <mat-select formControlName="esta" required>
+              <mat-option value="Pendiente">Pendiente</mat-option>
+              <mat-option value="En Proceso">En Proceso</mat-option>
+              <mat-option value="Resuelto">Resuelto</mat-option>
+            </mat-select>
+            @if (form.get('esta')?.hasError('required')) {
+              <mat-error>Obligatorio</mat-error>
+            }
+          </mat-form-field>
+        </div>
+
+      </mat-card-content>
+
+      <!-- BOTONES -->
+      <mat-card-actions align="end">
+        <button mat-stroked-button type="button" [routerLink]="['/EventosPeligrosos']">
+          Cancelar
+        </button>
+        <button mat-raised-button color="primary" type="submit" [disabled]="form.invalid">
+          {{ edicion ? 'Actualizar' : 'Reportar' }}
+        </button>
+      </mat-card-actions>
+
+    </form>
+  </mat-card>
+</div>

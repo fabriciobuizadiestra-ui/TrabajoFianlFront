@@ -1,0 +1,119 @@
+/* Contenedor Principal */
+.main-container {
+  padding: 30px;
+  max-width: 1400px; /* Más ancho de lo normal porque son muchas columnas */
+  margin: 0 auto;
+}
+
+/* Encabezado (Título + Botón) */
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+h1 {
+  color: #333;
+  font-size: 1.8rem;
+  font-weight: 500;
+  margin: 0;
+}
+
+/* Botón "Reportar Evento" (Naranja) */
+.btn-add {
+  background-color: rgb(242, 94, 35) !important;
+  color: white !important;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+/* --- TABLA --- */
+.table-container {
+  border-radius: 8px;
+  overflow: hidden;
+  background: white;
+  
+  /* IMPORTANTE: Permite scroll horizontal si la pantalla es chica */
+  overflow-x: auto; 
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+table {
+  width: 100%;
+  /* Fuerza un ancho mínimo para que las 11 columnas no se aplasten */
+  min-width: 1300px; 
+}
+
+/* Cabecera de la tabla */
+th.mat-header-cell {
+  background-color: #f5f5f5;
+  color: #555;
+  font-weight: bold;
+  font-size: 14px;
+  padding: 16px;
+  white-space: nowrap; /* Evita que los títulos se partan en dos líneas */
+}
+
+/* Celdas del cuerpo */
+td.mat-cell {
+  padding: 12px 16px;
+  border-bottom: 1px solid #eee;
+  color: #333;
+  font-size: 13px; /* Letra un poco más pequeña para ahorrar espacio */
+}
+
+/* Efecto Hover en las filas */
+.hover-row:hover {
+  background-color: #fff8f5; /* Naranja muy suave */
+  transition: background-color 0.2s ease;
+}
+
+/* Alineación de columnas */
+.center-header { text-align: center; }
+.center-cell { text-align: center; }
+
+/* ID en Naranja */
+.bold-text {
+  font-weight: 600;
+  color: rgb(242, 94, 35);
+}
+
+/* --- ETIQUETAS DE RIESGO (BADGES) --- */
+.risk-badge {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 11px;
+  text-transform: uppercase;
+  display: inline-block;
+  letter-spacing: 0.5px;
+}
+
+/* Colores según el nivel */
+.risk-badge.high {
+  background-color: #ffebee;
+  color: #d32f2f; /* Rojo */
+  border: 1px solid #ffcdd2;
+}
+
+.risk-badge.medium {
+  background-color: #fff3e0;
+  color: #ef6c00; /* Naranja */
+  border: 1px solid #ffe0b2;
+}
+
+.risk-badge.low {
+  background-color: #e8f5e9;
+  color: #2e7d32; /* Verde */
+  border: 1px solid #c8e6c9;
+}
+
+/* Mensaje "No hay datos" */
+.no-data-message {
+  padding: 40px;
+  text-align: center;
+  color: #888;
+  font-style: italic;
+  background-color: white;
+}

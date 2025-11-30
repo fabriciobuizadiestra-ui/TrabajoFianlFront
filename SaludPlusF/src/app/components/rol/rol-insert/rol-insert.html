@@ -1,0 +1,41 @@
+<div class="main-container">
+  <mat-card class="form-card">
+    
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>event_note</mat-icon>
+        {{ edicion ? 'Editar rol' : 'Rol' }}
+      </mat-card-title>
+    </mat-card-header>
+
+    <form [formGroup]="form" (ngSubmit)="aceptar()">
+      <mat-card-content>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>ID del Paciente (Usuario)</mat-label>
+          <input matInput formControlName="idUsuario" placeholder="Ej: 1" required>
+          <mat-icon matSuffix>person</mat-icon>
+          @if (form.get('idUsuario')?.hasError('required')) {
+            <mat-error>Debe ingresar el ID del paciente</mat-error>
+          }
+        </mat-form-field>
+
+        <div class="field-row">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Rol</mat-label>
+            <textarea matInput formControlName="Rol" rows="3" required></textarea>
+          </mat-form-field>
+        </div>
+
+      </mat-card-content>
+
+      <mat-card-actions align="end">
+        <button mat-stroked-button type="button" [routerLink]="['/Rol']">Cancelar</button>
+        <button mat-raised-button color="primary" type="submit" [disabled]="form.invalid">
+          {{ edicion ? 'Actualizar' : 'Guardar' }}
+        </button>
+      </mat-card-actions>
+
+    </form>
+  </mat-card>
+</div>

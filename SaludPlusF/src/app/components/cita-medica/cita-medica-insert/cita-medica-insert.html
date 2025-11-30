@@ -1,0 +1,77 @@
+<div class="main-container">
+  <mat-card class="form-card">
+    
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>event_note</mat-icon>
+        {{ edicion ? 'Editar Cita' : 'Agendar Cita' }}
+      </mat-card-title>
+    </mat-card-header>
+
+    <form [formGroup]="form" (ngSubmit)="aceptar()">
+      <mat-card-content>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>ID del Paciente (Usuario)</mat-label>
+          <input matInput formControlName="idUsuario" placeholder="Ej: 1" required>
+          <mat-icon matSuffix>person</mat-icon>
+          @if (form.get('idUsuario')?.hasError('required')) {
+            <mat-error>Debe ingresar el ID del paciente</mat-error>
+          }
+        </mat-form-field>
+
+        <div class="field-row">
+          <mat-form-field appearance="outline" class="flex-field">
+            <mat-label>Fecha</mat-label>
+            <input matInput [matDatepicker]="picker" formControlName="fecha" [min]="today" required>
+            <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="flex-field">
+            <mat-label>Hora</mat-label>
+            <input matInput type="time" formControlName="hora" required>
+          </mat-form-field>
+        </div>
+
+        <div class="field-row">
+          <mat-form-field appearance="outline" class="flex-field">
+            <mat-label>Tipo</mat-label>
+            <mat-select formControlName="tipo" required>
+              <mat-option value="Presencial">Presencial</mat-option>
+              <mat-option value="Videollamada">Videollamada</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="flex-field">
+            <mat-label>Estado</mat-label>
+            <mat-select formControlName="estado" required>
+              <mat-option value="Pendiente">Pendiente</mat-option>
+              <mat-option value="Confirmada">Confirmada</mat-option>
+              <mat-option value="Cancelada">Cancelada</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="flex-field">
+            <mat-label>Duración (min)</mat-label>
+            <input matInput type="number" formControlName="duracionMin" required>
+          </mat-form-field>
+        </div>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Motivo de la consulta</mat-label>
+          <textarea matInput formControlName="motivo" rows="3" required></textarea>
+        </mat-form-field>
+
+      </mat-card-content>
+
+      <mat-card-actions align="end">
+        <button mat-stroked-button type="button" [routerLink]="['/Citas']">Cancelar</button>
+        <button mat-raised-button color="primary" type="submit" [disabled]="form.invalid">
+          {{ edicion ? 'Actualizar' : 'Guardar' }}
+        </button>
+      </mat-card-actions>
+
+    </form>
+  </mat-card>
+</div>

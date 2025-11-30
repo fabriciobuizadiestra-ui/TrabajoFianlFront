@@ -1,0 +1,72 @@
+/* Contenedor principal para centrar */
+.main-container {
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+/* Tarjeta flotante */
+.form-card {
+  width: 100%;
+  max-width: 700px; /* Ancho cómodo para la cantidad de campos */
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); /* Sombra suave */
+  background: white;
+}
+
+/* Título Naranja */
+mat-card-title {
+  color: rgb(19, 182, 207); /* Tu naranja corporativo */
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.5rem;
+  margin-bottom: 20px !important;
+}
+
+/* Icono del título */
+mat-card-title mat-icon {
+  font-size: 28px;
+  height: 28px;
+  width: 28px;
+}
+
+/* Campos de ancho completo */
+.full-width {
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+/* Filas para agrupar campos (Flexbox) */
+.field-row {
+  display: flex;
+  gap: 16px;
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+/* Campos flexibles dentro de las filas */
+.flex-field {
+  flex: 1; /* Ocupan el mismo espacio */
+}
+
+/* Botones alineados a la derecha */
+mat-card-actions {
+  padding-top: 16px;
+  gap: 10px;
+}
+
+/* Estilo de los botones (Refuerzo por si acaso) */
+button[mat-raised-button] {
+  background-color: rgb(242, 94, 35) !important;
+  color: white !important;
+}
+
+/* Ajuste Responsive para móviles */
+@media (max-width: 600px) {
+  .field-row {
+    flex-direction: column; /* Pone los campos uno debajo del otro */
+    gap: 0;
+  }
+}

@@ -1,0 +1,78 @@
+<div class="main-container">
+  <mat-card class="form-card">
+    
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>library_books</mat-icon>
+        {{ edicion ? 'Editar Contenido' : 'Nuevo Contenido Educativo' }}
+      </mat-card-title>
+    </mat-card-header>
+
+    <form [formGroup]="form" (ngSubmit)="aceptar()">
+      <mat-card-content>
+
+        @if (edicion) {
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>ID</mat-label>
+            <input matInput formControlName="id" readonly />
+          </mat-form-field>
+        }
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Título</mat-label>
+          <input matInput formControlName="titu" placeholder="Ej: Cómo prevenir la gripe" required />
+          <mat-icon matSuffix>title</mat-icon>
+          @if (form.get('titu')?.hasError('required')) {
+            <mat-error>El título es obligatorio</mat-error>
+          }
+        </mat-form-field>
+
+        <div class="field-row">
+          <mat-form-field appearance="outline" class="flex-field">
+            <mat-label>Tipo de Contenido</mat-label>
+            <mat-select formControlName="ti" required>
+              @for (tipo of tipos; track tipo.value) {
+                <mat-option [value]="tipo.value">{{tipo.viewValue}}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="flex-field">
+            <mat-label>Fecha de Publicación</mat-label>
+            <input matInput [matDatepicker]="picker" formControlName="fechaPu" required>
+            <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+          </mat-form-field>
+        </div>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Descripción / Contenido</mat-label>
+          <textarea matInput formControlName="descri" rows="4" placeholder="Escribe el contenido aquí..." required></textarea>
+          @if (form.get('descri')?.hasError('required')) {
+            <mat-error>La descripción es obligatoria</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>ID del Autor (Usuario)</mat-label>
+          <input matInput formControlName="idOrga" type="number" placeholder="Ej: 1" required />
+          <mat-icon matSuffix>person</mat-icon>
+          @if (form.get('idOrga')?.hasError('required')) {
+            <mat-error>Debe asignar un autor</mat-error>
+          }
+        </mat-form-field>
+
+      </mat-card-content>
+
+      <mat-card-actions align="end">
+        <button mat-stroked-button type="button" [routerLink]="['/EducacionSalud']">
+          Cancelar
+        </button>
+        <button mat-raised-button color="primary" type="submit" [disabled]="form.invalid">
+          {{ edicion ? 'Actualizar' : 'Publicar' }}
+        </button>
+      </mat-card-actions>
+
+    </form>
+  </mat-card>
+</div>

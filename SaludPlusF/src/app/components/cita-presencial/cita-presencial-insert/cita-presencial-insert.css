@@ -1,0 +1,76 @@
+.main-container {
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.form-card {
+  width: 100%;
+  max-width: 600px;
+  padding: 24px;
+  border-radius: 12px; 
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08); 
+  background: white;
+}
+
+mat-card-title {
+  color: rgb(13, 203, 233);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.4rem;
+  margin-bottom: 20px !important;
+}
+
+.full-width {
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.field-row {
+  display: flex;
+  gap: 16px;
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.flex-field {
+  flex: 1;
+}
+
+.radio-section {
+  margin-top: 10px;
+  margin-bottom: 20px;
+  padding: 10px 0;
+  border-top: 1px solid #f0f0f0; 
+}
+
+.radio-label {
+  display: block;
+  font-size: 14px;
+  color: rgba(0,0,0,0.6);
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+mat-radio-group {
+  display: flex;
+  gap: 20px; 
+}
+
+.radio-error {
+  font-size: 12px;
+  margin-top: 5px;
+  display: block;
+}
+
+mat-card-actions {
+  padding: 16px 0 0 0;
+}
+
+@media (max-width: 600px) {
+  .field-row {
+    flex-direction: column;
+    gap: 0;
+  }
+}

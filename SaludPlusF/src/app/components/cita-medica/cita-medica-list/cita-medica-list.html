@@ -1,0 +1,61 @@
+<div class="main-container">
+  
+  <div class="header-container">
+    <h1>Citas Médicas</h1>
+    <button mat-raised-button class="btn-add" [routerLink]="['/Citas/news']">
+      <mat-icon>edit_calendar</mat-icon> Agendar Cita
+    </button>
+  </div>
+
+  <div class="table-container mat-elevation-z8">
+    <table mat-table [dataSource]="dataSource">
+
+      <ng-container matColumnDef="idCita">
+        <th mat-header-cell *matHeaderCellDef> ID </th>
+        <td mat-cell *matCellDef="let element" class="bold-text"> {{element.idCita}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="fecha">
+        <th mat-header-cell *matHeaderCellDef> Fecha </th>
+        <td mat-cell *matCellDef="let element"> {{element.fecha | date:'dd/MM/yyyy'}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="hora">
+        <th mat-header-cell *matHeaderCellDef> Hora </th>
+        <td mat-cell *matCellDef="let element"> {{element.hora}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="tipo">
+        <th mat-header-cell *matHeaderCellDef> Tipo </th>
+        <td mat-cell *matCellDef="let element"> {{element.tipo}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="estado">
+        <th mat-header-cell *matHeaderCellDef class="center-header"> Estado </th>
+        <td mat-cell *matCellDef="let element" class="center-cell">
+          <span class="status-badge info">{{element.estado}}</span>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="idUsuario">
+        <th mat-header-cell *matHeaderCellDef class="center-header"> ID Paciente </th>
+        <td mat-cell *matCellDef="let element" class="center-cell"> {{element.idUsuario}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="acciones">
+        <th mat-header-cell *matHeaderCellDef class="center-header"> Acciones </th>
+        <td mat-cell *matCellDef="let element" class="center-cell">
+          <button mat-icon-button color="primary" routerLink="#">
+            <mat-icon>visibility</mat-icon> </button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="hover-row"></tr>
+    </table>
+
+    @if (dataSource.data.length === 0) {
+      <div class="no-data-message">No hay citas médicas registradas.</div>
+    }
+  </div>
+</div>

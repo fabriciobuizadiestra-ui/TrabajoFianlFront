@@ -1,0 +1,99 @@
+<div class="main-container">
+  
+  <div class="header-container">
+    <h1>Lista de Eventos Peligrosos</h1>
+    
+    <button mat-raised-button class="btn-add" [routerLink]="['/EventosPeligrosos/news']">
+      <mat-icon>warning</mat-icon>
+      Reportar Evento
+    </button>
+  </div>
+
+  <div class="table-container mat-elevation-z8">
+    <table mat-table [dataSource]="dataSource">
+
+      <ng-container matColumnDef="idEvento">
+        <th mat-header-cell *matHeaderCellDef> ID </th>
+        <td mat-cell *matCellDef="let element" class="bold-text"> {{element.idEvento}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="descripcion">
+        <th mat-header-cell *matHeaderCellDef> Descripción </th>
+        <td mat-cell *matCellDef="let element"> {{element.descripcion}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="ubicacion">
+        <th mat-header-cell *matHeaderCellDef> Ubicación </th>
+        <td mat-cell *matCellDef="let element"> {{element.ubicacion}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="fechaHora">
+        <th mat-header-cell *matHeaderCellDef> Fecha </th>
+        <td mat-cell *matCellDef="let element"> 
+          {{element.fechaHora | date:'dd/MM/yyyy HH:mm'}} 
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="tipoEvento">
+        <th mat-header-cell *matHeaderCellDef> Tipo </th>
+        <td mat-cell *matCellDef="let element"> {{element.tipoEvento}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="nivelRiesgo">
+        <th mat-header-cell *matHeaderCellDef class="center-header"> Riesgo </th>
+        <td mat-cell *matCellDef="let element" class="center-cell">
+          <span class="risk-badge" 
+                [ngClass]="{'high': element.nivelRiesgo === 'Alto', 'medium': element.nivelRiesgo === 'Medio', 'low': element.nivelRiesgo === 'Bajo'}">
+            {{element.nivelRiesgo}}
+          </span>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="estado">
+        <th mat-header-cell *matHeaderCellDef> Estado </th>
+        <td mat-cell *matCellDef="let element"> {{element.estado}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="usuario">
+        <th mat-header-cell *matHeaderCellDef> Usuario </th>
+        <td mat-cell *matCellDef="let element"> {{element.usuario?.idUsuario || '--'}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="notificacion">
+        <th mat-header-cell *matHeaderCellDef> Notif. </th>
+        <td mat-cell *matCellDef="let element"> {{element.notificacion?.idNotificacion || '--'}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="editar">
+        <th mat-header-cell *matHeaderCellDef class="center-header"> Editar </th>
+        <td mat-cell *matCellDef="let element" class="center-cell">
+          <button mat-icon-button color="primary" 
+                  [routerLink]="['/EventosPeligrosos', 'edits', element.idEvento]"
+                  matTooltip="Editar evento">
+            <mat-icon>edit</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="eliminar">
+        <th mat-header-cell *matHeaderCellDef class="center-header"> Eliminar </th>
+        <td mat-cell *matCellDef="let element" class="center-cell">
+          <button mat-icon-button color="warn" 
+                  (click)="eliminar(element.idEvento)"
+                  matTooltip="Eliminar evento">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="hover-row"></tr>
+    </table>
+
+    @if (dataSource.data.length === 0) {
+      <div class="no-data-message">
+        No hay eventos peligrosos registrados.
+      </div>
+    }
+  </div>
+</div>

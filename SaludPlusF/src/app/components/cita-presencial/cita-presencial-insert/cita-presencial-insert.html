@@ -1,0 +1,93 @@
+<div class="main-container">
+  <mat-card class="form-card">
+    
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>add_location_alt</mat-icon>
+        {{ edicion ? 'Editar Ubicación' : 'Registrar Ubicación' }}
+      </mat-card-title>
+    </mat-card-header>
+
+    <form [formGroup]="form" (ngSubmit)="aceptar()">
+      <mat-card-content>
+
+        @if (edicion) {
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>ID</mat-label>
+            <input matInput formControlName="id" readonly />
+          </mat-form-field>
+        }
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Dirección</mat-label>
+          <input matInput formControlName="direc" placeholder="Ej: Av. Arequipa 123" required />
+          <mat-icon matSuffix>location_on</mat-icon>
+          @if (form.get('direc')?.hasError('required')) {
+            <mat-error>Campo obligatorio</mat-error>
+          }
+        </mat-form-field>
+
+        <div class="field-row">
+          <mat-form-field appearance="outline" class="flex-field">
+            <mat-label>Consultorio</mat-label>
+            <input matInput formControlName="consul" placeholder="Ej: 301" required />
+            <mat-icon matSuffix>meeting_room</mat-icon>
+            @if (form.get('consul')?.hasError('required')) {
+              <mat-error>Obligatorio</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="flex-field">
+            <mat-label>Piso</mat-label>
+            <input matInput formControlName="pi" placeholder="Ej: Piso 3" required />
+            <mat-icon matSuffix>stairs</mat-icon>
+            @if (form.get('pi')?.hasError('required')) {
+              <mat-error>Obligatorio</mat-error>
+            }
+          </mat-form-field>
+        </div>
+
+        <div class="field-row">
+          <mat-form-field appearance="outline" class="flex-field">
+            <mat-label>Latitud</mat-label>
+            <input matInput formControlName="lat" required />
+            @if (form.get('lat')?.hasError('required')) {
+              <mat-error>Obligatorio</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="flex-field">
+            <mat-label>Longitud</mat-label>
+            <input matInput formControlName="long" required />
+            @if (form.get('long')?.hasError('required')) {
+              <mat-error>Obligatorio</mat-error>
+            }
+          </mat-form-field>
+        </div>
+
+        <div class="radio-section">
+          <span class="radio-label">¿Requiere Ambulancia?</span>
+          <mat-radio-group formControlName="ambulancia" color="primary">
+            <mat-radio-button [value]="true">Sí</mat-radio-button>
+            <mat-radio-button [value]="false">No</mat-radio-button>
+          </mat-radio-group>
+          
+          @if (form.get('ambulancia')?.hasError('required')) {
+            <mat-error class="radio-error">Seleccione una opción</mat-error>
+          }
+        </div>
+
+      </mat-card-content>
+
+      <mat-card-actions align="end">
+        <button mat-stroked-button type="button" [routerLink]="['/CitaPresencial']">
+          Cancelar
+        </button>
+        <button mat-raised-button color="primary" type="submit" [disabled]="form.invalid">
+          {{ edicion ? 'Actualizar' : 'Guardar' }}
+        </button>
+      </mat-card-actions>
+
+    </form>
+  </mat-card>
+</div>

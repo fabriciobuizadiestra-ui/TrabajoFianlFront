@@ -1,0 +1,103 @@
+<div class="main-container">
+  <mat-card class="form-card">
+    
+    <!-- CABECERA -->
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>person</mat-icon>
+        {{ edicion ? 'Editar Usuario' : 'Registrar Usuario' }}
+      </mat-card-title>
+    </mat-card-header>
+
+    <form [formGroup]="form" (ngSubmit)="aceptar()">
+      <mat-card-content>
+
+        <!-- ID (Solo visible en edición) -->
+        @if (edicion) {
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>ID Usuario</mat-label>
+            <input matInput formControlName="id" readonly />
+          </mat-form-field>
+        }
+
+        <!-- NOMBRE COMPLETO (nomb) -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Nombre Completo</mat-label>
+          <input matInput formControlName="nomb" placeholder="Ej: Juan Pérez" required />
+          <mat-icon matSuffix>badge</mat-icon>
+          @if (form.get('nomb')?.hasError('required')) {
+            <mat-error>El nombre es obligatorio</mat-error>
+          }
+        </mat-form-field>
+
+        <!-- FILA 1: DNI y TELÉFONO -->
+        <div class="field-row">
+          <!-- DNI (carn) -->
+          <mat-form-field appearance="outline" class="flex-field">
+            <mat-label>DNI / Carnet</mat-label>
+            <input matInput formControlName="carn" placeholder="Ej: 12345678" required />
+            <mat-icon matSuffix>credit_card</mat-icon>
+            @if (form.get('carn')?.hasError('required')) {
+              <mat-error>Obligatorio</mat-error>
+            }
+          </mat-form-field>
+
+          <!-- TELÉFONO (telef) -->
+          <mat-form-field appearance="outline" class="flex-field">
+            <mat-label>Teléfono</mat-label>
+            <input matInput formControlName="telef" placeholder="Ej: 999888777" required />
+            <mat-icon matSuffix>phone</mat-icon>
+            @if (form.get('telef')?.hasError('required')) {
+              <mat-error>Obligatorio</mat-error>
+            }
+          </mat-form-field>
+        </div>
+
+        <!-- FILA 2: CORREO y COMUNIDAD -->
+        <div class="field-row">
+          <!-- CORREO (corr) -->
+          <mat-form-field appearance="outline" class="flex-field">
+            <mat-label>Correo Electrónico</mat-label>
+            <input matInput formControlName="corr" placeholder="ejemplo@correo.com" required />
+            <mat-icon matSuffix>email</mat-icon>
+            @if (form.get('corr')?.hasError('required')) {
+              <mat-error>Obligatorio</mat-error>
+            }
+          </mat-form-field>
+
+          <!-- COMUNIDAD (comun) -->
+          <mat-form-field appearance="outline" class="flex-field">
+            <mat-label>Comunidad</mat-label>
+            <input matInput formControlName="comun" placeholder="Ej: Lima" required />
+            <mat-icon matSuffix>location_city</mat-icon>
+            @if (form.get('comun')?.hasError('required')) {
+              <mat-error>Obligatorio</mat-error>
+            }
+          </mat-form-field>
+        </div>
+
+        <!-- DIRECCIÓN (direc) -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Dirección de Domicilio</mat-label>
+          <input matInput formControlName="direc" placeholder="Ej: Av. Principal 123" required />
+          <mat-icon matSuffix>home</mat-icon>
+          @if (form.get('direc')?.hasError('required')) {
+            <mat-error>La dirección es obligatoria</mat-error>
+          }
+        </mat-form-field>
+
+      </mat-card-content>
+
+      <!-- BOTONES -->
+      <mat-card-actions align="end">
+        <button mat-stroked-button type="button" [routerLink]="['/Usuario']">
+          Cancelar
+        </button>
+        <button mat-raised-button color="primary" type="submit" [disabled]="form.invalid">
+          {{ edicion ? 'Actualizar' : 'Guardar' }}
+        </button>
+      </mat-card-actions>
+
+    </form>
+  </mat-card>
+</div>
